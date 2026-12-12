@@ -62,6 +62,12 @@ public class MoneyManager : MonoBehaviour
         TryAddBudds(buddsChance);
     }
 
+    public void ResetBudds()
+    {
+        Budds = 0;
+        Spends = 0;
+    }
+
     private void UpdateText()
     {
         buddstext.text= "Budds:" + Budds.ToString();

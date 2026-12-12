@@ -18,4 +18,5 @@ Statistics page
 Fixes
 -Add cooldown to 'talk to buddy' and 'teach me something' UI functions to prevent token voiding and budd farming
 -Make sure timer for playtime in statistics page doesn't count down even while the page isn't opened
--Create dev console for testing
+-Create dev console for testing, reseting data should also reset any purchases
+-Add logic to background and other item data when saving bought items, also change UI and serve to console

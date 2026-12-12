@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using TMPro;
 using UnityEngine.LowLevelPhysics;
 using Utilities.Extensions;
+using System;
 public class BackgroundCard : MonoBehaviour
 {
     public Image BackgroundImage;
@@ -11,12 +12,14 @@ public class BackgroundCard : MonoBehaviour
     public TMP_Text BackgroundText;
     public TMP_Text CostText;
     public BackgroundData backgroundData;
-
+    public event Action<BackgroundData> OnBackgroundCardClicked;
     private void Start()
     {
         //In the future this will be called from a background menu manager or something like that
         //Initialize(backgroundData);
     }
+
+
 
     public void Initialize(BackgroundData bd)
     {
@@ -25,7 +28,7 @@ public class BackgroundCard : MonoBehaviour
         BackgroundImage.sprite = bd.BackgroundSprite;
         BackgroundText.text = bd.BackgroundName;
         CostText.text = bd.Cost + " Budds";
-        if(bd.Unlocked)
+        if(BackgroundBrain.Instance.saveData.unlockedData[backgroundData.ID] == true)
         {
             lockedImage.gameObject.SetActive(false);
         }
@@ -42,14 +45,15 @@ public class BackgroundCard : MonoBehaviour
 
     public void OnBackgroundCardClick()
     {
-        if(backgroundData.Unlocked)
-        {
+        if (BackgroundBrain.Instance.saveData.unlockedData[backgroundData.ID] == true)
+        { 
             LoadBackground();
         }
         else
         {
             if(MoneyManager.Singleton.Budds >= backgroundData.Cost)
             {
+                OnBackgroundCardClicked.Invoke(backgroundData);
                 MoneyManager.Singleton.RemoveBudds(backgroundData.Cost);
                 backgroundData.Unlocked = true;
                 lockedImage.gameObject.SetActive(false);
@@ -57,4 +61,6 @@ public class BackgroundCard : MonoBehaviour
             }
         }
     }
+
+    
 }

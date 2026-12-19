@@ -17,7 +17,7 @@ public class MoneyManager : MonoBehaviour
     [Header("Player")]
     public int Budds = 0;
     public int Spends = 0;
-
+    public int earned = 0;
 
 
     private void Awake()
@@ -39,7 +39,7 @@ public class MoneyManager : MonoBehaviour
         Budds += amount;
         Debug.Log($"Added {amount} budds, total={Budds}");
         StatsManager.Instance.RecordBuddsEarned(amount);
-        StatsManager.Instance.SetBuddsBalance(Budds);
+        StatsManager.Instance.PutBuddsBalance(Budds);
         UpdateText();
         return true;
 
@@ -50,8 +50,9 @@ public class MoneyManager : MonoBehaviour
     {
         if(Budds-amount<0) return false;
         else Budds -= amount;
-        StatsManager.Instance.SetBuddsBalance(Budds);
-        StatsManager.Instance.SetBuddsSpent(amount);
+        StatsManager.Instance.PutBuddsBalance(Budds);
+        StatsManager.Instance.PutBuddsSpent(amount);
+        StatsManager.Instance.PutBuddsEarned(earned);
         if (buddsAmount < Budds) Spends += Budds - buddsAmount;
         UpdateText();
         return true;

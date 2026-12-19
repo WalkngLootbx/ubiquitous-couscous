@@ -2,6 +2,8 @@ using System;
 using System.IO;
 using Newtonsoft.Json;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 /// <summary>
 /// Lifetime player statistics (Budds earned, screentime, messages sent) plus the saved Budds balance.
@@ -21,6 +23,7 @@ public class StatsManager : MonoBehaviour
 
     private static string SavePath => Path.Combine(Application.persistentDataPath, FileName);
 
+    public InputField inputField;
     [Serializable]
     private class StatsData
     {
@@ -84,17 +87,60 @@ public class StatsManager : MonoBehaviour
         Changed();
     }
 
-    public void SetBuddsBalance(int balance)
+
+    //Puts data in seperate managers*
+
+    public void PutBuddsEarned(int earned)
+    {
+        _data.TotalBuddsEarned += earned;
+        Changed();
+    }
+
+    public void PutBuddsBalance(int balance)
     {
         _data.BuddsBalance = balance;
         Changed();
     }
 
-    public void SetBuddsSpent(int spend)
+    public void PutBuddsSpent(int spent)
     {
-        _data.BuddsSpent += spend;
+        _data.BuddsSpent = spent;
         Changed();
     }
+    //Sets for data in console*
+
+    public void SetBuddsEarned()
+    {
+        _data.TotalBuddsEarned += int.Parse(inputField.text);
+        Changed();
+    }
+
+    public void SetScreenTime()
+    {
+        _data.TotalScreenSeconds += int.Parse(inputField.text);
+        Changed();
+    }
+
+    public void SetSentMessages()
+    {
+        _data.TotalMessagesSent += int.Parse(inputField.text);
+        Changed();
+    }
+
+    public void SetBuddsBalance()
+    {
+        _data.BuddsBalance = int.Parse(inputField.text);
+        Changed();
+    }
+
+    public void SetBuddsSpent()
+    {
+        _data.BuddsSpent += int.Parse(inputField.text);
+        Changed();
+    }
+
+
+    //Resets for data in console*
 
     public void ResetStats()
     {
@@ -104,6 +150,31 @@ public class StatsManager : MonoBehaviour
         _data.BuddsBalance = 0;
         _data.BuddsSpent = 0;
         Changed();
+    }
+
+    public void ResetBuddsEarned()
+    {
+        _data.TotalBuddsEarned = 0;
+    }
+
+    public void ResetScreenSeconds()
+    {
+        _data.TotalScreenSeconds = 0;
+    }
+
+    public void ResetMessagesSent()
+    {
+        _data.TotalMessagesSent = 0;
+    }
+
+    public void ResetBuddsBalance()
+    {
+        _data.BuddsBalance = 0;
+    }
+
+    public void ResetBuddsSpent()
+    {
+        _data.BuddsSpent = 0;
     }
 
     private void Changed()

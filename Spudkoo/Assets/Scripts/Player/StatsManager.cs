@@ -4,6 +4,7 @@ using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using TMPro;
 
 /// <summary>
 /// Lifetime player statistics (Budds earned, screentime, messages sent) plus the saved Budds balance.
@@ -23,7 +24,7 @@ public class StatsManager : MonoBehaviour
 
     private static string SavePath => Path.Combine(Application.persistentDataPath, FileName);
 
-    public InputField inputField;
+    public TMP_InputField inputField;
     [Serializable]
     private class StatsData
     {
@@ -42,14 +43,6 @@ public class StatsManager : MonoBehaviour
     public long TotalMessagesSent => _data.TotalMessagesSent;
     public int BuddsBalance => _data.BuddsBalance;
     public int BuddsSpent => _data.BuddsSpent;
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-    private static void CreateInstance()
-    {
-        var go = new GameObject(nameof(StatsManager));
-        DontDestroyOnLoad(go);
-        go.AddComponent<StatsManager>();
-    }
 
     private void Awake()
     {

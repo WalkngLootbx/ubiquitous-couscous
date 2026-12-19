@@ -2997,7 +2997,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &149889122
 RectTransform:
   m_ObjectHideFlags: 0
@@ -14607,7 +14607,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32eebc87a2ee9eb43a7d2bca0e6d824d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatsManager
-  inputField: {fileID: 0}
+  inputField: {fileID: 1652337275}
 --- !u!4 &958515778
 Transform:
   m_ObjectHideFlags: 0
@@ -23533,7 +23533,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1629994433
 RectTransform:
   m_ObjectHideFlags: 0

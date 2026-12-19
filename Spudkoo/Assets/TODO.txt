@@ -20,3 +20,22 @@ Fixes
 -Make sure timer for playtime in statistics page doesn't count down even while the page isn't opened
 -Create dev console for testing, reseting data should also reset any purchases
 -Add logic to background and other item data when saving bought items, also change UI and serve to console
+
+dd some sort of cooldown to sending messages
+
+
+
+Things that need to be reset
+- Everything on Statistics page
+- Background Card Shop
+- Menu
+- Previous messages sent 
+
+
+
+
+for next class 12/12
+
+We wrote Save and Load in BackgroundBrain for loading and saving background data
+- just need to actually call the functions.
+- go over save/load code with aden
